@@ -118,14 +118,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const row = [timestamp, name, phone, email, enquiryType, message || "", "", ""];
 
   try {
-    await Promise.all([
+    const results = await Promise.allSettled([
       appendToSheet(row),
       postToGoogleChat({ name, phone, email, enquiryType, message, timestamp }),
     ]);
 
+    const sheetResult = results[0];
+    const chatResult = results[1];
+
+    if (sheetResult.status === "rejected") {
+      console.error("Google Sheets error:", sheetResult.reason?.message || sheetResult.reason);
+      return res.status(500).json({ error: "Failed to save enquiry. Please try again." });
+    }
+
+    if (chatResult.status === "rejected") {
+      console.error("Google Chat error:", chatResult.reason?.message || chatResult.reason);
+    }
+
     return res.status(200).json({ success: true });
-  } catch (err) {
-    console.error("Enquiry submission failed:", err);
+  } catch (err: any) {
+    console.error("Enquiry submission failed:", err?.message || err);
     return res.status(500).json({ error: "Something went wrong. Please try again." });
   }
 }
