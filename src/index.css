@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream/ivory base */
+    --background: 40 33% 97%;
+    --foreground: 20 20% 15%;
+
+    /* Card surfaces */
+    --card: 40 25% 95%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 40 33% 97%;
+    --popover-foreground: 20 20% 15%;
+
+    /* Deep Forest Green - replacing maroon */
+    --primary: 150 40% 25%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Soft sage/mint for secondary elements */
+    --secondary: 150 20% 92%;
+    --secondary-foreground: 150 40% 25%;
+
+    /* Muted warm tones */
+    --muted: 35 25% 92%;
+    --muted-foreground: 20 15% 45%;
+
+    /* Gold accent - traditional Indian aesthetic */
+    --accent: 42 75% 55%;
+    --accent-foreground: 20 20% 15%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 33% 97%;
+
+    /* Borders and inputs */
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 150 40% 25%;
+
+    --radius: 0.25rem;
+
+    /* Sidebar */
+    --sidebar-background: 40 25% 95%;
+    --sidebar-foreground: 20 20% 15%;
+    --sidebar-primary: 150 40% 25%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 150 20% 92%;
+    --sidebar-accent-foreground: 150 40% 25%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 150 40% 25%;
+
+    /* Custom design tokens */
+    --heading-font: 'Cormorant Garamond', serif;
+    --body-font: 'Jost', sans-serif;
+    
+    /* Gold gradient for luxury elements */
+    --gradient-gold: linear-gradient(135deg, hsl(42 75% 55%), hsl(38 70% 45%));
+    
+    /* Elegant shadow - slightly tinted with green */
+    --shadow-elegant: 0 4px 20px -4px hsl(150 30% 15% / 0.1);
+    --shadow-hover: 0 8px 30px -6px hsl(150 30% 15% / 0.15);
+  }
+
+  .dark {
+    --background: 20 20% 10%;
+    --foreground: 40 33% 97%;
+
+    --card: 20 18% 14%;
+    --card-foreground: 40 33% 97%;
+
+    --popover: 20 20% 10%;
+    --popover-foreground: 40 33% 97%;
+
+    --primary: 150 30% 50%;
+    --primary-foreground: 20 20% 10%;
+
+    --secondary: 150 15% 15%;
+    --secondary-foreground: 40 33% 97%;
+
+    --muted: 20 15% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 42 75% 55%;
+    --accent-foreground: 20 20% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 20 15% 25%;
+    --input: 20 15% 25%;
+    --ring: 150 30% 50%;
+
+    --sidebar-background: 20 18% 12%;
+    --sidebar-foreground: 40 33% 97%;
+    --sidebar-primary: 150 30% 50%;
+    --sidebar-primary-foreground: 20 20% 10%;
+    --sidebar-accent: 150 15% 15%;
+    --sidebar-accent-foreground: 40 33% 97%;
+    --sidebar-border: 20 15% 25%;
+    --sidebar-ring: 150 30% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--body-font);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    @apply font-semibold tracking-wide;
+  }
+}
+
+@layer components {
+  .heading-display {
+    font-family: var(--heading-font);
+    @apply text-5xl md:text-7xl font-semibold tracking-[0.15em] uppercase;
+  }
+
+  .heading-section {
+    font-family: var(--heading-font);
+    @apply text-3xl md:text-4xl font-medium tracking-wide;
+  }
+
+  .text-body {
+    font-family: var(--body-font);
+    @apply text-base font-light leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-primary text-primary-foreground border border-primary 
+           tracking-[0.2em] uppercase text-sm font-medium
+           transition-all duration-300 hover:bg-transparent hover:text-primary;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 bg-transparent text-primary border border-primary 
+           tracking-[0.2em] uppercase text-sm font-medium
+           transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-gold {
+    @apply px-8 py-3 bg-accent text-accent-foreground border border-accent 
+           tracking-[0.2em] uppercase text-sm font-medium
+           transition-all duration-300 hover:brightness-110;
+  }
+
+  .card-product {
+    @apply bg-card transition-all duration-300;
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .card-product:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .link-nav {
+    @apply text-sm tracking-[0.15em] uppercase font-medium text-foreground 
+           transition-colors duration-300 hover:text-primary;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8 lg:px-16;
+  }
+
+  .gold-accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
