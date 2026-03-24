@@ -47,8 +47,7 @@ async function appendToSheet(row: string[]) {
     range: "Sheet1!A:H",
     valueInputOption: "USER_ENTERED",
     requestBody: { values: [row] },
-    supportsAllDrives: true,
-  } as Parameters<typeof sheets.spreadsheets.values.append>[0]);
+  });
 }
 
 async function postToGoogleChat(data: {
