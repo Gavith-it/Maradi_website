@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isRateLimited } from "./lib/rate-limit";
-import { validateEnquiry } from "./lib/validation";
-import { appendToSheet } from "./lib/google-sheets";
-import { postToGoogleChat } from "./lib/google-chat";
-import { getTimestamp } from "./lib/utils";
+import { isRateLimited } from "./_lib/rate-limit";
+import { validateEnquiry } from "./_lib/validation";
+import { appendToSheet } from "./_lib/google-sheets";
+import { postToGoogleChat } from "./_lib/google-chat";
+import { getTimestamp } from "./_lib/utils";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
