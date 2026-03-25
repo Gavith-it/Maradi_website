@@ -23,7 +23,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Validate input
   const result = validateEnquiry(req.body);
 
-  if (!result.valid) {
+  if (result.valid === false) {
     if (result.statusCode === 200) {
       // Honeypot — silent success
       return res.status(200).json({ success: true });
