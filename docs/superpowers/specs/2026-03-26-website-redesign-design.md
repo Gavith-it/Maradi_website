@@ -56,11 +56,19 @@
 
 **Spacing:** 8px base grid. Section padding: 80–120px vertical. Content max-width: 1200px.
 
+**Responsive breakpoints (Tailwind defaults):**
+- `sm`: 640px (large phones)
+- `md`: 768px (tablets)
+- `lg`: 1024px (small desktops)
+- `xl`: 1280px (large desktops)
+
 **Border radius:** 0px everywhere — sharp, editorial, no rounded corners.
 
 **Shadows:** Minimal, warm-toned — `rgba(27,61,47,0.06)`.
 
-**Animations:** Framer Motion for page transitions, scroll-triggered reveals (fade-up, fade-in), hover states. Subtle parallax on select images. No scroll hijacking.
+**Animations:** Framer Motion for page transitions, scroll-triggered reveals (fade-up, fade-in), hover states. Subtle parallax on hero/promo images (desktop only, disabled on mobile for performance). No scroll hijacking.
+
+**Color token format:** All design tokens will be migrated from the current HSL-based shadcn format to direct hex values matching the brand guidelines. The existing HSL values are inaccurate (`--primary: 150 40% 25%` resolves to ~`#267A4D`, not the brand's `#1B3D2F`). Implementation will rewrite `index.css` tokens to use the correct hex values from the brand guidelines table above.
 
 ### 2.2 Navigation (All Pages)
 
@@ -200,15 +208,22 @@
 - No prices — "Enquire" or "Available at Showroom" in Warm Stone
 - Hover: image zoom 1.03, Blush overlay fades in at bottom with "View Details"
 
-### 5.4 Product Detail (Lightbox/Modal)
+### 5.4 Product Data Source
 
-- Clicking a product opens an expanded overlay
+Products are **static data** — a JSON/TypeScript array in the codebase (e.g., `src/data/products.ts`). Each product has: id, name, category, description, images (array of paths), and an optional "featured" flag. This keeps things simple — no CMS needed for products since the catalog is small and changes infrequently. When a product update is needed, the dev edits the data file and redeploys.
+
+Hero images and other static imagery are bundled as static assets in `src/assets/images/`, optimized at build time. Blog images come from Sanity's CDN.
+
+### 5.5 Product Detail (Modal Overlay)
+
+- This is a **modal overlay, not a route** — no URL change, not indexable by search engines. Products are a showroom teaser, not an e-commerce catalog, so SEO on individual products is unnecessary.
+- Clicking a product opens an expanded overlay with backdrop dimming
 - Large image with 2–3 image gallery (click or swipe)
 - Product name, category, brief description (weave, origin, fabric)
-- CTAs: "Visit Showroom" and "Send Enquiry" — route to contact
-- Close returns to grid without losing scroll position
+- CTAs: "Visit Showroom" and "Send Enquiry" — both navigate to `/contact` with the enquiry type pre-filled to "Product Enquiry" and the product name included in the message field
+- Close (X button or click backdrop) returns to grid without losing scroll position
 
-### 5.5 Empty Category State
+### 5.6 Empty Category State
 
 - Elegant message: "More pieces arriving soon. Visit our Jayanagar showroom to explore the full collection."
 
@@ -229,7 +244,8 @@
 - 3-column cards desktop, 2 tablet, 1 mobile
 - Each card: image (16:10), category tag, title (Cormorant Garamond), 2-line excerpt (Jost Light), date
 - Hover: image zoom 1.03, gold underline on title
-- Pagination or "Load More" at bottom
+- "Load More" button at bottom (not pagination) — fetches next batch from Sanity using cursor-based queries; simpler UX, keeps the editorial scroll feel
+- Category filter is **client-side** — all posts fetched on initial load (volume will be low enough), filtered in-browser by category tag
 
 ### 6.3 Individual Blog Post
 
@@ -362,6 +378,7 @@ src/
 | `@sanity/client` | Sanity CMS API client |
 | `@portabletext/react` | Render Sanity rich text |
 | `@sanity/image-url` | Sanity image URL builder |
+| `react-helmet-async` | Per-page meta tags and SEO |
 
 Existing stack retained: React, React Router, Framer Motion, Tailwind CSS, Lucide React, Sonner, TypeScript, Vite.
 
@@ -395,6 +412,62 @@ Existing stack retained: React, React Router, Framer Motion, Tailwind CSS, Lucid
 - Blog posts get structured data (JSON-LD) for articles
 - Semantic HTML throughout (proper heading hierarchy, landmarks)
 - Sitemap generation for Vercel
+
+### 8.7 Form Submission
+
+- Enquiry form submits to a **Vercel serverless function** (`api/enquiry.ts`)
+- The function sends form data via email (using a service like Resend or SendGrid) and optionally logs to Google Sheets
+- Environment variables: email service API key, recipient email address
+- Rate limiting on the API endpoint to prevent abuse
+- Honeypot field for bot filtering (carried over from existing implementation)
+
+### 8.8 Sanity Project Setup
+
+- Create a new Sanity project via `sanity init` (free plan is sufficient)
+- Use the hosted Sanity Studio at `<project>.sanity.studio` — no need to self-host
+- Environment variables needed: `VITE_SANITY_PROJECT_ID`, `VITE_SANITY_DATASET` (default: `production`)
+- CORS origin configured in Sanity dashboard to allow the Vercel deployment URL
+
+### 8.9 Loading & Error States
+
+- **Blog listing/post**: Skeleton cards (gray shimmer placeholders matching card dimensions) while Sanity data loads
+- **Product detail modal**: Fade-in transition; images show a subtle Blush placeholder until loaded
+- **Form submission**: Button shows "Sending..." state with disabled interaction; success toast on completion; error toast with retry prompt on failure
+- **Network errors**: Friendly message — "Unable to load content. Please try again." with retry button
+- **404 page**: Maradi Green background, centered logo emblem, "Page Not Found" in Cormorant Garamond, "The page you're looking for doesn't exist" in Jost Light, "Return Home" CTA button
+
+### 8.10 Accessibility
+
+- All interactive elements have visible focus states (gold outline, 2px offset)
+- Skip-to-content link at top of page
+- Semantic HTML: `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>` landmarks
+- Proper heading hierarchy (one H1 per page, sequential H2/H3)
+- Alt text on all images
+- ARIA labels on icon-only buttons (hamburger menu, social links, close buttons)
+- Color contrast: Thread Gold (#B8976A) on Silk Ivory (#F5F0E8) fails WCAG AA for small text — gold text will only be used at label size (11px+ uppercase letterspaced) where it serves as decorative labeling, not critical information. Critical text always in Loom Charcoal or Maradi Green on light backgrounds.
+- Keyboard navigation for modal (trap focus, Escape to close)
+- Reduced motion: respect `prefers-reduced-motion` — disable parallax and fade animations
+
+### 8.11 Mobile Navigation Details
+
+- Hamburger icon (Lucide `Menu` icon) triggers full-screen overlay
+- Animation: fade in (200ms) with links staggering in from bottom
+- Close: X button top-right, or tapping a nav link (auto-closes after navigation)
+- Page behind is not scrollable while menu is open (`overflow: hidden` on body)
+- Back button / swipe-back on mobile closes the menu
+
+### 8.12 Font Loading
+
+- Fonts loaded via Google Fonts (current approach retained)
+- `<link rel="preconnect" href="https://fonts.googleapis.com">` in `<head>`
+- `font-display: swap` to prevent invisible text during load
+- Only load required weights: Cormorant Garamond 300,400,500,600,700,400i; Jost 300,400,500,600
+
+### 8.13 Google Maps
+
+- Contact page uses a simple Google Maps **iframe embed** (no API key required)
+- Embedded via `<iframe>` with the showroom's Google Maps share URL
+- Styled with a Blush border to match the design system
 
 ---
 
