@@ -15,7 +15,7 @@ const Header = () => {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-maradi-cream/95 backdrop-blur-sm border-b border-maradi-cream-dark">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
@@ -29,7 +29,7 @@ const Header = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="link-nav"
+                className="font-jost text-xs tracking-[0.2em] uppercase text-maradi-charcoal hover:text-maradi-green transition-colors"
               >
                 {link.name}
               </a>
@@ -63,14 +63,14 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border"
+            className="md:hidden bg-maradi-cream border-b border-maradi-cream-dark"
           >
             <nav className="flex flex-col px-4 py-4 gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="link-nav py-2"
+                  className="font-jost text-xs tracking-[0.2em] uppercase text-maradi-charcoal hover:text-maradi-green transition-colors py-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}

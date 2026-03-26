@@ -3,7 +3,7 @@ import logo from "@/assets/logos/maradi-logo-white.png";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground py-12">
+    <footer className="bg-maradi-green text-maradi-cream py-12">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Logo */}
