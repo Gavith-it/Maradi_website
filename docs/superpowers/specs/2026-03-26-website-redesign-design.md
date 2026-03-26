@@ -244,8 +244,8 @@ Hero images and other static imagery are bundled as static assets in `src/assets
 - 3-column cards desktop, 2 tablet, 1 mobile
 - Each card: image (16:10), category tag, title (Cormorant Garamond), 2-line excerpt (Jost Light), date
 - Hover: image zoom 1.03, gold underline on title
-- "Load More" button at bottom (not pagination) — fetches next batch from Sanity using cursor-based queries; simpler UX, keeps the editorial scroll feel
-- Category filter is **client-side** — all posts fetched on initial load (volume will be low enough), filtered in-browser by category tag
+- All posts fetched on initial load (volume will be low, AI-generated content on a manageable schedule). If post count exceeds ~30, migrate to cursor-based Sanity queries with "Load More"
+- Category filter is **client-side** — filtered in-browser by category tag
 
 ### 6.3 Individual Blog Post
 
