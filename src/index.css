@@ -133,3 +133,34 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(27,61,47,0.6);
 }
+
+/* Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--maradi-gold);
+  outline-offset: 2px;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 1rem;
+  background: var(--maradi-green);
+  color: var(--maradi-cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  left: 0;
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

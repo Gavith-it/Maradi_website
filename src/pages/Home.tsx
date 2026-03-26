@@ -14,6 +14,10 @@ export default function Home() {
       <Helmet>
         <title>MARADI — Luxury Silk Textiles</title>
         <meta name="description" content="Discover handwoven silk sarees, fabrics, and accessories from Maradi. Visit our Jayanagar showroom or explore our collections online." />
+        <meta property="og:title" content="MARADI — Luxury Silk Textiles" />
+        <meta property="og:description" content="Discover handwoven silk sarees, fabrics, and accessories from Maradi. Visit our Jayanagar showroom or explore our collections online." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <main id="main-content">
         <HomeHero />

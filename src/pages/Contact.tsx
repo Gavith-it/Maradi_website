@@ -10,6 +10,10 @@ export default function Contact() {
       <Helmet>
         <title>Contact Us — MARADI</title>
         <meta name="description" content="Visit our Jayanagar showroom or send us an enquiry. We'd love to hear from you." />
+        <meta property="og:title" content="Contact Us — MARADI" />
+        <meta property="og:description" content="Visit our Jayanagar showroom or send us an enquiry. We'd love to hear from you." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <main id="main-content">
         <ContactHero />

@@ -15,6 +15,10 @@ export default function About() {
           name="description"
           content="Discover the heritage behind Maradi — a legacy of handwoven silk, artisan craftsmanship, and quiet luxury rooted in Indian tradition."
         />
+        <meta property="og:title" content="Our Story — MARADI" />
+        <meta property="og:description" content="Discover the heritage behind Maradi — a legacy of handwoven silk, artisan craftsmanship, and quiet luxury rooted in Indian tradition." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <main id="main-content">
         <AboutHero />

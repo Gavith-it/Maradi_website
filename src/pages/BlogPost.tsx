@@ -52,6 +52,21 @@ export default function BlogPost() {
       <Helmet>
         <title>{post.title} — MARADI Journal</title>
         <meta name="description" content={post.excerpt || ''} />
+        <meta property="og:title" content={`${post.title} — MARADI Journal`} />
+        <meta property="og:description" content={post.excerpt || ''} />
+        <meta property="og:type" content="article" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post.title,
+            "datePublished": post.publishedAt,
+            "author": { "@type": "Organization", "name": "Maradi" },
+            "publisher": { "@type": "Organization", "name": "Maradi" },
+            "description": post.excerpt || '',
+          })}
+        </script>
       </Helmet>
       <main id="main-content" className="bg-maradi-cream">
         <article className="max-w-[720px] mx-auto px-6 pt-32 pb-20">

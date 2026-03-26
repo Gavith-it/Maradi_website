@@ -43,6 +43,10 @@ export default function Blog() {
           name="description"
           content="Stories of silk, craft, and tradition from the Maradi journal."
         />
+        <meta property="og:title" content="Journal — MARADI" />
+        <meta property="og:description" content="Stories of silk, craft, and tradition from the Maradi journal." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <main id="main-content">
         <BlogHero post={featured} />

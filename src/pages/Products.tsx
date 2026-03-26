@@ -23,6 +23,10 @@ export default function Products() {
       <Helmet>
         <title>Our Collections — MARADI</title>
         <meta name="description" content="Explore Maradi's curated collections of handwoven silk sarees, fabrics, dhotis, and accessories." />
+        <meta property="og:title" content="Our Collections — MARADI" />
+        <meta property="og:description" content="Explore Maradi's curated collections of handwoven silk sarees, fabrics, dhotis, and accessories." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <main id="main-content">
         <ProductsHero />
