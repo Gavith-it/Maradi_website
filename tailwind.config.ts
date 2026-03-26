@@ -1,64 +1,31 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
   content: [
     "./src/**/*.{ts,tsx}",
   ],
-  prefix: "",
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       fontFamily: {
-        heading: ['Cormorant Garamond', 'serif'],
-        body: ['Jost', 'sans-serif'],
+        cormorant: ['Cormorant Garamond', 'serif'],
+        jost: ['Jost', 'sans-serif'],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        gold: "hsl(var(--accent))",
+        'maradi-green': '#1B3D2F',
+        'maradi-green-light': '#2A5A45',
+        'maradi-green-muted': '#3D7A63',
+        'maradi-cream': '#F5F0E8',
+        'maradi-cream-dark': '#E8E0D0',
+        'maradi-ivory': '#FDFBF7',
+        'maradi-gold': '#B8976A',
+        'maradi-gold-light': '#D4B88C',
+        'maradi-charcoal': '#2C2C2C',
+        'maradi-warm-gray': '#8A7E72',
+        'maradi-blush': '#F2E8DE',
+        'maradi-sage': '#A8B5A0',
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        DEFAULT: '0px',
       },
       keyframes: {
         "fade-in": {
