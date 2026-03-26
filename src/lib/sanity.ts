@@ -1,8 +1,12 @@
-import { createClient } from '@sanity/client';
+import { createClient, type SanityClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 
-export const sanityClient = createClient({
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || '',
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || '';
+
+export const isSanityConfigured = Boolean(projectId);
+
+export const sanityClient: SanityClient = createClient({
+  projectId: projectId || 'placeholder',
   dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
   useCdn: true,
   apiVersion: '2026-03-26',

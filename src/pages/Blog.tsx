@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import PageTransition from '@/components/layout/PageTransition';
 import { Helmet } from 'react-helmet-async';
-import { sanityClient } from '@/lib/sanity';
+import { sanityClient, isSanityConfigured } from '@/lib/sanity';
 import BlogHero from '@/components/sections/blog/BlogHero';
 import BlogGrid from '@/components/sections/blog/BlogGrid';
 import { placeholderPosts } from '@/data/blog-placeholder';
@@ -22,7 +22,12 @@ export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('all');
 
   useEffect(() => {
-    // Try Sanity first, fall back to placeholder data
+    if (!isSanityConfigured) {
+      setPosts(placeholderPosts);
+      setLoading(false);
+      return;
+    }
+
     sanityClient
       .fetch(POSTS_QUERY)
       .then((data) => {

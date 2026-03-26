@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import PageTransition from '@/components/layout/PageTransition';
 import { Helmet } from 'react-helmet-async';
-import { sanityClient, urlFor } from '@/lib/sanity';
+import { sanityClient, urlFor, isSanityConfigured } from '@/lib/sanity';
 import { toast } from 'sonner';
 import BlogPostContent from '@/components/sections/blog/BlogPostContent';
 import RelatedArticles from '@/components/sections/blog/RelatedArticles';
@@ -33,14 +33,23 @@ export default function BlogPost() {
   useEffect(() => {
     if (!slug) return;
 
-    // Try Sanity first
+    // Skip Sanity when not configured
+    if (!isSanityConfigured) {
+      const placeholder = placeholderPosts.find((p) => p.slug === slug);
+      if (placeholder) {
+        setPost(placeholder);
+        setIsPlaceholder(true);
+      }
+      setLoading(false);
+      return;
+    }
+
     sanityClient
       .fetch(POST_QUERY, { slug })
       .then((data) => {
         if (data) {
           setPost(data);
         } else {
-          // Fall back to placeholder
           const placeholder = placeholderPosts.find((p) => p.slug === slug);
           if (placeholder) {
             setPost(placeholder);
@@ -49,7 +58,6 @@ export default function BlogPost() {
         }
       })
       .catch(() => {
-        // Fall back to placeholder
         const placeholder = placeholderPosts.find((p) => p.slug === slug);
         if (placeholder) {
           setPost(placeholder);
