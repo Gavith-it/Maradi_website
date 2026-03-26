@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { sanityClient } from '@/lib/sanity';
 import BlogHero from '@/components/sections/blog/BlogHero';
 import BlogGrid from '@/components/sections/blog/BlogGrid';
+import { placeholderPosts } from '@/data/blog-placeholder';
 
 const POSTS_QUERY = `*[_type == "post"] | order(publishedAt desc) {
   title,
@@ -21,10 +22,17 @@ export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('all');
 
   useEffect(() => {
+    // Try Sanity first, fall back to placeholder data
     sanityClient
       .fetch(POSTS_QUERY)
-      .then((data) => setPosts(data || []))
-      .catch(() => setPosts([]))
+      .then((data) => {
+        if (data && data.length > 0) {
+          setPosts(data);
+        } else {
+          setPosts(placeholderPosts);
+        }
+      })
+      .catch(() => setPosts(placeholderPosts))
       .finally(() => setLoading(false));
   }, []);
 

@@ -12,13 +12,25 @@ interface BlogCardProps {
   };
 }
 
+function getImageSrc(featuredImage: any): string | null {
+  if (!featuredImage) return null;
+  if (typeof featuredImage === 'string') return featuredImage;
+  try {
+    return urlFor(featuredImage).width(600).url();
+  } catch {
+    return null;
+  }
+}
+
 export default function BlogCard({ post }: BlogCardProps) {
+  const imgSrc = getImageSrc(post.featuredImage);
+
   return (
     <Link to={'/blog/' + post.slug} className="group block">
       <div className="aspect-[16/10] overflow-hidden">
-        {post.featuredImage ? (
+        {imgSrc ? (
           <img
-            src={urlFor(post.featuredImage).width(600).url()}
+            src={imgSrc}
             alt={post.title}
             className="group-hover:scale-[1.03] transition-transform duration-700 object-cover w-full h-full"
           />

@@ -1,6 +1,16 @@
 import { Link } from 'react-router-dom';
 import { urlFor } from '@/lib/sanity';
 
+function getImageSrc(featuredImage: any, width: number): string | null {
+  if (!featuredImage) return null;
+  if (typeof featuredImage === 'string') return featuredImage;
+  try {
+    return urlFor(featuredImage).width(width).url();
+  } catch {
+    return null;
+  }
+}
+
 interface BlogHeroProps {
   post: any | null;
 }
@@ -21,9 +31,7 @@ export default function BlogHero({ post }: BlogHeroProps) {
     );
   }
 
-  const bgImage = post.featuredImage
-    ? urlFor(post.featuredImage).width(1600).url()
-    : null;
+  const bgImage = getImageSrc(post.featuredImage, 1600);
 
   return (
     <div className="min-h-[60vh] relative overflow-hidden">
