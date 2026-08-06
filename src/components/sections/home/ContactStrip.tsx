@@ -14,14 +14,14 @@ export default function ContactStrip() {
           Step into our world
         </h2>
         <p className="font-jost font-light text-maradi-warm-gray mb-2">
-          4th Block, Jayanagar, Bangalore — 560011
+          First Floor, 189, 5th Main Rd, near Metro Station Jayanagar, 4th Block, Jayanagar, Bengaluru — 560011
         </p>
         <p className="font-jost font-light text-maradi-warm-gray mb-8">
-          +91 80 2663 3355 &middot; hello@maradi.in
+          +91 91139 17524 &middot; hello@maradi.in
         </p>
         <div className="flex gap-4 justify-center flex-wrap">
           <a
-            href="https://maps.google.com"
+            href="https://maps.google.com/?q=Maradi+by+Mahalakshmi+Hall,+First+Floor,+189,+5th+Main+Rd,+near+Metro+Station+Jayanagar,+4th+Block,+Jayanagar,+Bengaluru,+Karnataka+560011"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-outline"
