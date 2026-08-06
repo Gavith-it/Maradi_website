@@ -26,7 +26,7 @@ export default function Contact() {
         <section className="bg-maradi-ivory py-12 text-center">
           <p className="font-cormorant text-2xl text-maradi-green mb-4">Prefer WhatsApp?</p>
           <a
-            href="https://wa.me/919113917524"
+            href="https://wa.me/917892464074"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block border border-maradi-green text-maradi-green font-jost text-xs tracking-[0.3em] uppercase px-8 py-3 hover:bg-maradi-green hover:text-maradi-cream transition-colors"

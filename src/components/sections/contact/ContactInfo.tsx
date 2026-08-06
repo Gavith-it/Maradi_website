@@ -27,10 +27,10 @@ export default function ContactInfo() {
       {/* Phone */}
       <div className="mb-2">
         <a
-          href="tel:+919113917524"
+          href="tel:+917892464074"
           className="font-jost text-maradi-charcoal hover:text-maradi-green transition-colors"
         >
-          +91 91139 17524
+          +91 78924 64074
         </a>
       </div>
 
@@ -72,7 +72,7 @@ export default function ContactInfo() {
           <Instagram size={22} />
         </a>
         <a
-          href="https://wa.me/919113917524"
+          href="https://wa.me/917892464074"
           target="_blank"
           rel="noopener noreferrer"
           className="text-maradi-charcoal hover:text-maradi-green transition-colors"

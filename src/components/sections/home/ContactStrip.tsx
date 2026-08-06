@@ -17,7 +17,7 @@ export default function ContactStrip() {
           First Floor, 189, 5th Main Rd, near Metro Station Jayanagar, 4th Block, Jayanagar, Bengaluru — 560011
         </p>
         <p className="font-jost font-light text-maradi-warm-gray mb-8">
-          +91 91139 17524 &middot; hello@maradi.in
+          +91 78924 64074 &middot; hello@maradi.in
         </p>
         <div className="flex gap-4 justify-center flex-wrap">
           <a

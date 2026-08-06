@@ -63,7 +63,7 @@ export default function Footer() {
             <Instagram size={20} />
           </a>
           <a
-            href="https://wa.me/919113917524"
+            href="https://wa.me/917892464074"
             target="_blank"
             rel="noopener noreferrer"
             className="text-maradi-cream/40 hover:text-maradi-gold transition-colors"
